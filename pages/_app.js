@@ -1,5 +1,18 @@
-import "@/styles/globals.css";
+import Navigation from "../components/Navigation";
+import { Container } from "react-bootstrap";
+import RouteGuard from "../components/RouteGuard";
 
-export default function App({ Component, pageProps }) {
-  return <Component {...pageProps} />;
+function MyApp({ Component, pageProps }) {
+  return (
+    <>
+      <Navigation />
+      <Container className="mt-4">
+        <RouteGuard>
+          <Component {...pageProps} />
+        </RouteGuard>
+      </Container>
+    </>
+  );
 }
+
+export default MyApp;
